@@ -1,4 +1,9 @@
 # Yellowbox-Kraft Changelog
+## 0.1.3
+### Changed
+* Allow `confluent-kafka` versions newer than 2.15.0, so installing on Python 3.15 no longer needs `librdkafka`
+### Internal
+* CI no longer installs `librdkafka` on Python 3.15
 ## 0.1.2
 ### Added
 * Python 3.15 support
