@@ -17,7 +17,7 @@ ruff = ">=0.0.267"
 pytest = "*"
 pytest-cov = "*"
 mypy = ">=1"
-pytest-asyncio = "^0.21.0"
+pytest-asyncio = ">=0.21.0"
 confluent-kafka = { version = ">=2.15.0", python=">=3.9" }
 typing-extensions = "*"
 
