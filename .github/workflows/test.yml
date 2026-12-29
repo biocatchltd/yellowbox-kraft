@@ -20,26 +20,6 @@ jobs:
       uses: actions/setup-python@v5
       with:
         python-version: ${{ matrix.python-version }}
-    # 20 Oct 2026: Python 3.15 has no prebuilt confluent-kafka package yet, so CI installs librdkafka 2.15.0 and builds it from source. Remove this step once confluent-kafka ships Python 3.15 wheels (confluent-kafka-python issue #2299).
-    - name: Install librdkafka 2.15
-      if: matrix.python-version == '3.15'
-      run: |
-        sudo mkdir -p /etc/apt/keyrings
-        wget -qO - https://packages.confluent.io/clients/deb/archive.key | gpg --dearmor | sudo tee /etc/apt/keyrings/confluent.gpg >/dev/null
-        . /etc/os-release
-        case "$VERSION_ID" in
-          22.04) suffix=ubu22 ;;
-          24.04) suffix=ubu24 ;;
-          26.04) suffix=ubu26 ;;
-          *) echo "No Confluent librdkafka build for Ubuntu $VERSION_ID" >&2; exit 1 ;;
-        esac
-        printf 'Types: deb\nURIs: https://packages.confluent.io/clients/deb/\nSuites: %s\nComponents: main\nArchitectures: %s\nSigned-by: /etc/apt/keyrings/confluent.gpg\n' \
-          "$VERSION_CODENAME" "$(dpkg --print-architecture)" | sudo tee /etc/apt/sources.list.d/confluent-clients.sources >/dev/null
-        sudo apt-get update
-        sudo apt-get install -y gcc python3-dev \
-          "librdkafka1=2.15.0-1.cflt~${suffix}" \
-          "librdkafka++1=2.15.0-1.cflt~${suffix}" \
-          "librdkafka-dev=2.15.0-1.cflt~${suffix}"
     # 20 Oct 2026: Poetry 2.5.1 via the official installer, the team's standard version (avoid versions ending in .0).
     - name: Install poetry
       run: curl -sSL https://install.python-poetry.org | python3 - --version 2.5.1
